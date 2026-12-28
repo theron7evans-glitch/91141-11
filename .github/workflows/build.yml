@@ -10,7 +10,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Java
         uses: actions/setup-java@v5
@@ -18,18 +18,14 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Extract project
-        run: unzip -o giant-doors-1.2.0-source.zip
-
       - name: Make Gradle executable
-        run: chmod +x giant-doors/gradlew
+        run: chmod +x gradlew
 
       - name: Build
-        working-directory: giant-doors
         run: ./gradlew build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: giant-doors-jar
-          path: giant-doors/build/libs/*.jar
+          path: build/libs/*.jar
